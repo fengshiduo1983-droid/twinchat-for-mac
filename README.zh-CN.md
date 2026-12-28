@@ -2,20 +2,15 @@
 
 [English](README.md) · [Alpha 1.20 发布说明](RELEASE.zh-CN.md)
 
-TwinChat 是为仍在使用 **macOS 13 Ventura**、已经无法使用微软官方 Teams 桌面客户端的 Intel Mac 用户开发的。它基于 Teams 网页版，尽量还原官方客户端的日常操作体验，尤其是双击打开聊天、并排查看多个会话和快速切回已有窗口。
+TwinChat 最初是为了解决 **macOS 13 Ventura 上无法安装新版 Microsoft Teams 官方桌面客户端**的问题。它把 Teams 网页版带到 Intel Mac 上，让你可以把几个聊天窗口并排放在桌面上。
 
-TwinChat 基于 [Teams for Linux](https://github.com/IsmaelMartinez/teams-for-linux) 修改，由社区独立维护，与微软及上游维护团队无隶属关系。
+## 相比 Teams PWA，TwinChat 多了什么？
 
-## 相比 Teams PWA，TwinChat 多了哪些便利？
-
-[微软的网页版功能说明](https://learn.microsoft.com/en-us/microsoftteams/new-teams-web)将聊天独立弹窗列为 Teams 网页版的功能限制。TwinChat 在 Mac 上补上了这些常用操作。
-
-- **双击即开**。双击单聊或群聊，单独打开该会话，窗口里只显示聊天内容和相关控件。
-- **多个聊天并排**。把两个聊天窗口放在桌面上，同时在主窗口查看第三个会话。
-- **快速找回窗口**。再次双击同一个会话，已打开的窗口会回到最前面。
-- **快捷键操作**。按 **⌘⇧O** 单独打开当前聊天，按 **⌘⇧2** 打开第二个完整的 Teams 窗口。
-- **直接打开消息链接**。复制单聊或群聊中的消息链接，选择 **Chat → Open Copied Teams Link**，直接打开对应会话。
-- **独立运行**。应用内置 Electron，打开聊天窗口时复用当前 Teams 登录会话，无需另装 Chrome 或 Edge。
+- **双击打开独立聊天窗口**。双击单聊或群聊就能弹出该会话，窗口只显示聊天内容和操作控件。
+- **同时处理多个会话**。并排查看两个聊天，在主窗口切换到第三个会话时，两个独立窗口各自保留消息和草稿。
+- **快速找回已打开的聊天**。再次双击同一联系人或群聊，原窗口就会回到最前面。
+- **用快捷键或消息链接直达会话**。按 **⌘⇧O** 弹出当前聊天，按 **⌘⇧2** 打开第二个完整窗口。复制消息链接后，可从 **Chat → Open Copied Teams Link** 打开对应聊天。
+- **无需另装 Chrome 或 Edge**。TwinChat 自带浏览器引擎，多个聊天窗口共用一次登录。
 
 ## 系统兼容性
 

@@ -2,13 +2,15 @@
 
 [简体中文](RELEASE.zh-CN.md) · [Installation guide](README.md)
 
-TwinChat brings familiar desktop controls to Teams on the web for Intel Mac users who can no longer run the official Teams desktop client on macOS Ventura. Double-click a chat to open it in its own window, keep conversations side by side and double-click again to return to an open chat.
+TwinChat was built for Intel Mac users who can no longer install the current Microsoft Teams desktop app on **macOS 13 Ventura**. It runs Teams on the web and lets you keep several conversations open side by side.
 
-## Highlights
+## What does TwinChat add to the Teams PWA?
 
-- Double-click a conversation to bring up a light gray window while the chat loads.
-- Messages and the composer appear together. The window holds your place as older messages arrive.
-- Choose Off, Subtle or Smooth under **Chat → Window Animation**.
+- **Double-click to open a chat window.** Open a direct or group chat with just the conversation and its controls.
+- **Work in several chats at once.** Keep two chats side by side while browsing a third in the main window. Each pop-out keeps its own messages and draft.
+- **Bring a chat back to the front.** Double-click the same conversation again to focus its existing window.
+- **Jump to a conversation.** Press **⌘⇧O** to pop out the current chat or **⌘⇧2** for a second full window. Copy a message link and choose **Chat → Open Copied Teams Link** to open its chat.
+- **Run without installing Chrome or Edge.** TwinChat includes its own browser engine and shares your Teams sign-in across windows.
 
 ## Download and verify
 

@@ -2,20 +2,15 @@
 
 [简体中文](README.zh-CN.md) · [Alpha 1.20 release notes](RELEASE.md)
 
-TwinChat is for people who still use **macOS 13 Ventura** on an Intel Mac and can no longer run the official Microsoft Teams desktop client. It brings familiar desktop interactions to Teams on the web, especially opening chats side by side and switching between them.
+TwinChat was built for Intel Mac users who can no longer install the current Microsoft Teams desktop app on **macOS 13 Ventura**. It runs Teams on the web and lets you keep several conversations open side by side.
 
-TwinChat is an unofficial fork of [Teams for Linux](https://github.com/IsmaelMartinez/teams-for-linux), maintained independently of Microsoft and the upstream project.
+## What does TwinChat add to the Teams PWA?
 
-## What does TwinChat add to the Teams PWA experience?
-
-[Microsoft lists chat pop-outs as a limitation of Teams on the web](https://learn.microsoft.com/en-us/microsoftteams/new-teams-web). TwinChat adds these conveniences on Mac.
-
-- **Double-click to open a chat.** A direct or group conversation opens in a dedicated window with its own messages and composer.
-- **Work side by side.** Keep two conversations visible while you browse a third in the main window.
-- **Find an open chat.** Double-click the same conversation again to bring its existing window to the front.
-- **Use Mac shortcuts.** Press **⌘⇧O** to open the current chat or **⌘⇧2** for a second full Teams window.
-- **Open a message link.** Copy a link from a direct or group chat and choose **Chat → Open Copied Teams Link** to open the conversation.
-- **Run independently.** TwinChat bundles Electron and reuses your signed-in Teams session across chat windows. You can run it without installing Chrome or Edge.
+- **Double-click to open a chat window.** Open a direct or group chat with just the conversation and its controls.
+- **Work in several chats at once.** Keep two chats side by side while browsing a third in the main window. Each pop-out keeps its own messages and draft.
+- **Bring a chat back to the front.** Double-click the same conversation again to focus its existing window.
+- **Jump to a conversation.** Press **⌘⇧O** to pop out the current chat or **⌘⇧2** for a second full window. Copy a message link and choose **Chat → Open Copied Teams Link** to open its chat.
+- **Run without installing Chrome or Edge.** TwinChat includes its own browser engine and shares your Teams sign-in across windows.
 
 ## Compatibility
 
