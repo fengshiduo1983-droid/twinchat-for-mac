@@ -1,0 +1,108 @@
+/* Loaded only into the independent chat document. Leave Teams' editor,
+   message positioning, presence and high-contrast colors under its control. */
+html, body { height: 100%; margin: 0; overflow: hidden; }
+.mac-chat {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--colorNeutralBackground1, Canvas);
+  color: var(--colorNeutralForeground1, CanvasText);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.mac-caption {
+  -webkit-app-region: drag;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  flex: 0 0 32px;
+  box-sizing: border-box;
+  padding: 0 6px 0 84px;
+  direction: ltr;
+  user-select: none;
+  font: 500 12px -apple-system, sans-serif;
+  background: color-mix(in srgb, var(--colorNeutralForeground1, CanvasText) 9%, var(--colorNeutralBackground1, Canvas));
+  border-bottom: 1px solid var(--colorNeutralStroke2, #dcdcdc);
+}
+.mac-name { flex: 1; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.mac-actions { -webkit-app-region: no-drag; position: relative; }
+.mac-actions summary {
+  list-style: none;
+  letter-spacing: 2px;
+  font-size: 9px;
+  text-align: center;
+  width: 28px;
+  line-height: 24px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.mac-options {
+  position: absolute;
+  top: 28px;
+  right: 0;
+  width: max-content;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--colorNeutralBackground1, Canvas);
+  border: 1px solid var(--colorNeutralStroke2, #ddd);
+  box-shadow: 0 4px 16px #0002;
+}
+.mac-options button {
+  font: 13px -apple-system, sans-serif;
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  padding: 7px 12px;
+}
+.mac-actions summary:hover, .mac-options button:hover {
+  background: var(--colorNeutralBackground1Hover, #8882);
+}
+.mac-header {
+  flex: 0 0 61px;
+  min-width: 0;
+  box-shadow: inset 0 -1px var(--colorNeutralStroke2, #ddd);
+}
+.mac-header [data-tid="entity-header"] { width: 100%; box-sizing: border-box; }
+.mac-header [role="tablist"] { display: none !important; }
+.mac-header [data-tid="chat-title"] {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.mac-placeholder {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.mac-placeholder span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mac-initial {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--colorBrandBackground2, #e8ebfa);
+  color: var(--colorBrandForeground2, #4b4a95);
+  font-size: 14px;
+}
+/* Teams uses named container queries for avatar columns, gutters and compose
+   width. Do not add padding to chat-pane-item: avatar wrappers use it too. */
+.mac-conversation {
+  container: slot-container / size;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.mac-conversation [data-tid="message-pane-layout"] { height: 100% !important; min-height: 0; }
