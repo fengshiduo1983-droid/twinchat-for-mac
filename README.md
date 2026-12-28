@@ -11,6 +11,12 @@ TwinChat was built for Intel Mac users who can no longer install the current Mic
 - **Bring a chat back to the front.** Double-click the same conversation again to focus its existing window.
 - **Jump to a conversation.** Press **⌘⇧O** to pop out the current chat or **⌘⇧2** for a second full window. Copy a message link and choose **Chat → Open Copied Teams Link** to open its chat.
 - **Run without installing Chrome or Edge.** TwinChat includes its own browser engine and shares your Teams sign-in across windows.
+## Window animation and Mac desktop features
+
+- **Choose how windows open.** Under **Chat → Window Animation**, choose **Off** for an instant opening, **Subtle** for a light fade (default, up to 80 ms), or **Smooth** for a gentler fade (up to 130 ms). TwinChat saves your choice.
+- **See the window as soon as it opens.** Only the light gray loading window fades in. Messages and the composer appear together at full opacity. TwinChat holds your reading position as earlier messages load.
+- **Move shared content to a second display.** Choose **Pop out** on the meeting’s sharing toolbar to keep participants visible in the meeting window. On narrow windows, look under **More (…)**.
+- **Switch Dock and menu bar icons together.** Choose **Apple** or **Bubbles** under **Chat → Dock Icon**.
 
 ## Compatibility
 
