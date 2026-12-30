@@ -105,3 +105,33 @@ test("Leave waits for Teams to remove hangup and completes without a timer", asy
   assert.equal(await step.exited, "done");
   assert.equal(click, null);
 });
+
+test("Cancel waits for prejoin removal without waiting for a calendar poll", async () => {
+  let click, notify;
+  let preview = true;
+  let hidden = false;
+  const document = {
+    head: {append() {}}, createElement: () => ({}),
+    documentElement: {classList: {add() {}, remove() {hidden = true;}}},
+    querySelector: selector => selector === '[data-tid="calling-prejoin-screen"]' && preview ? {} : null,
+    querySelectorAll: () => ["Start meeting", "Join now"].map(textContent => ({
+      textContent, getClientRects: () => [1], click() {},
+    })),
+    addEventListener(type, listener) { click = listener; },
+    removeEventListener() { click = null; },
+  };
+  const MutationObserver = class {
+    constructor(callback) { this.callback = callback; }
+    observe(target) { if (target === document.documentElement) notify = this.callback; }
+    disconnect() {}
+  };
+  const step = vm.runInNewContext(`(${page.toString()})("")`, {document, MutationObserver});
+  assert.equal(step(), "preview");
+  click({target: {closest: selector => selector === '[data-tid="prejoin-cancel-button"]'}});
+  notify();
+  assert.equal(hidden, false);
+  preview = false;
+  notify();
+  assert.equal(hidden, true);
+  assert.equal(await step.exited, "done");
+});

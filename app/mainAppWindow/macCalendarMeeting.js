@@ -19,6 +19,7 @@ module.exports = function bindCalendar(owner, navigationGuard) {
     const wc = child.webContents;
     const s = { child, connected: false, name: null, start };
     let generation = 0;
+    let documentId = 0;
     let ready = false;
     let cover;
     try {
@@ -61,6 +62,7 @@ module.exports = function bindCalendar(owner, navigationGuard) {
     }
     wc.on("did-navigate", () => {
       generation++;
+      documentId++;
       ready = false;
       clearTimeout(s.tick);
     });
@@ -70,10 +72,11 @@ module.exports = function bindCalendar(owner, navigationGuard) {
       run(true);
     });
     function watchExit() {
-      const id = generation;
+      // The exit listener survives status polls, but never a navigation.
+      const id = documentId;
       const code = "meetingStep.exited";
       void wc.executeJavaScriptInIsolatedWorld(129, [{code}]).then(state => {
-        if (state === "done" && !child.isDestroyed() && id === generation) child.destroy();
+        if (state === "done" && !child.isDestroyed() && id === documentId) child.destroy();
       }).catch(() => {
         // The regular status check also handles navigation and renderer teardown.
       });

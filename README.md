@@ -1,11 +1,14 @@
 # TwinChat
 
-[简体中文](README.zh-CN.md) · [Alpha 1.33 release notes](RELEASE.md)
+[简体中文](README.zh-CN.md) · [Alpha 1.35 release notes](RELEASE.md)
 
 TwinChat was built for Intel Mac users who can no longer install the current Microsoft Teams desktop app on **macOS 13 Ventura**. It runs Teams on the web and lets you keep several conversations open side by side.
 
-## Independent meetings in Alpha 1.33
+## Independent meetings in Alpha 1.35
 
+- **Cancel closes the preview faster.** Click **Cancel** and the meeting window closes as soon as Teams exits the preview.
+- **Background filters are visible again.** Turn on the camera and choose **Background filters** to browse thumbnails in the Teams side panel.
+- **Meet now uses the Teams dialog.** Teams controls its position and behavior, which may vary between personal and work accounts.
 - Choose **Meet now** in Calendar. TwinChat loads the meeting in the background while you enter its name. **Start meeting** opens a separate window with a macOS spinner if setup takes longer than 300 ms.
 - Check your devices, choose **Join now** and invite people using the Teams contact list in that window. You can keep using Chat and Calendar in the main window.
 - After **Leave**, TwinChat closes the window when Teams removes the hangup button. The red window button asks for confirmation during a call.
@@ -17,6 +20,7 @@ TwinChat was built for Intel Mac users who can no longer install the current Mic
 - **Bring a chat back to the front.** Double-click the same conversation again to focus its existing window.
 - **Jump to a conversation.** Press **⌘⇧O** to pop out the current chat or **⌘⇧2** for a second full window. Copy a message link and choose **Chat → Open Copied Teams Link** to open its chat.
 - **Run without installing Chrome or Edge.** TwinChat includes its own browser engine and shares your Teams sign-in across windows.
+
 ## Window animation and Mac desktop features
 
 - **Choose how windows open.** Under **Chat → Window Animation**, choose **Off** for an instant opening, **Subtle** for a light fade (default, up to 80 ms), or **Smooth** for a gentler fade (up to 130 ms). TwinChat saves your choice.
@@ -25,7 +29,7 @@ TwinChat was built for Intel Mac users who can no longer install the current Mic
 
 ## Compatibility
 
-Microsoft supports the [three most recent major macOS versions](https://learn.microsoft.com/en-us/microsoftteams/teams-client-system-requirements) for its desktop client. TwinChat Alpha 1.33 requires macOS 13.0 or later.
+Microsoft supports the [three most recent major macOS versions](https://learn.microsoft.com/en-us/microsoftteams/teams-client-system-requirements) for its desktop client. TwinChat Alpha 1.35 requires macOS 13.0 or later.
 
 | Mac or feature | Status |
 | --- | --- |
@@ -37,10 +41,10 @@ Microsoft supports the [three most recent major macOS versions](https://learn.mi
 
 ## Install the preview
 
-Open **Releases** in this repository and choose the **Alpha 1.33** pre-release. Download `TwinChat-Alpha-1.33-x64.zip` and compare its checksum with the one in the release notes.
+Open [**Releases**](https://github.com/fengshiduo1983-droid/twinchat-for-mac/releases/tag/v1.35.0-alpha) in this repository and choose the **Alpha 1.35** pre-release. Download `TwinChat-Alpha-1.35-x64.zip` and compare its checksum with the one in the release notes.
 
 ```sh
-shasum -a 256 ~/Downloads/TwinChat-Alpha-1.33-x64.zip
+shasum -a 256 ~/Downloads/TwinChat-Alpha-1.35-x64.zip
 ```
 
 Quit the earlier Alpha app with **⌘Q**, unzip the download, and drag **TwinChat.app** into Applications. Open TwinChat and sign in. The new app name uses a separate profile, so you may need to sign in again.
@@ -63,7 +67,7 @@ npm ci
 npm run pack:twinchat
 ```
 
-The second command creates a locally signed app at `dist/Alpha-1.33/mac/TwinChat.app`.
+The second command creates a locally signed app at `dist/Alpha-1.35/mac/TwinChat.app`.
 
 ## Feedback
 

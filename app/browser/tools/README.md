@@ -322,8 +322,12 @@ When creating new browser tools:
 
 ### TwinChat Calendar meetings
 
-On macOS, macMeetNow centers the Teams creation dialog. Meet now displays the name
+On macOS, macMeetNow observes the original Teams dialog. Teams controls its placement, button order, focus and dismissal. Meet now displays the name
 form and prepares a hidden window sharing the login session. Only Start meeting opens
 the separate device panel. Join now is always a user action inside that window.
 The main page never navigates to prejoin. Test both an untouched calendar
 and switching to Chat while the meeting runs.
+
+The meeting window hides the outer navigation and search bar while retaining
+Teams' grid for meeting content and side panels. Prejoin Cancel closes the
+window as soon as Teams removes the preview. Leave follows the call controls.

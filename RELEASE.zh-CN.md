@@ -1,11 +1,14 @@
-# TwinChat Alpha 1.33 · Intel Mac 测试版
+# TwinChat Alpha 1.35 · Intel Mac 测试版
 
 [English](RELEASE.md) · [安装指南](README.zh-CN.md)
 
 TwinChat 最初是为了解决 **macOS 13 Ventura 上无法安装新版 Microsoft Teams 官方桌面客户端**的问题。它把 Teams 网页版带到 Intel Mac 上，让你可以把几个聊天窗口并排放在桌面上。
 
-## Alpha 1.33 独立会议窗口
+## Alpha 1.35 独立会议窗口
 
+- **取消入会更快**。在入会预览中点击 **Cancel**，Teams 退出预览后，独立窗口随即关闭。
+- **恢复背景选项**。打开摄像头，点击 **Background filters**，即可在 Teams 原生侧栏浏览背景缩略图。
+- **Meet now 使用 Teams 自带的弹窗**。弹窗的位置和操作方式由 Teams 决定，个人账号和公司账号的界面可能不同。
 - 在日历中点击 **Meet now**，输入会议名称时 TwinChat 会在后台加载会议。点击 **Start meeting** 后立即显示独立窗口，等待超过 300 毫秒时显示 macOS 加载动画。
 - 在同一窗口检查设备、点击 **Join now** 并使用 Teams 自带的邀请框。开会时仍可在主窗口切换聊天和日历。
 - 点击 **Leave** 后，TwinChat 检测到挂断按钮消失就关闭会议窗口。通话中点击窗口左上角的关闭按钮会弹出离会确认框。
@@ -17,6 +20,7 @@ TwinChat 最初是为了解决 **macOS 13 Ventura 上无法安装新版 Microsof
 - **快速找回已打开的聊天**。再次双击同一联系人或群聊，原窗口就会回到最前面。
 - **用快捷键或消息链接直达会话**。按 **⌘⇧O** 弹出当前聊天，按 **⌘⇧2** 打开第二个完整窗口。复制消息链接后，可从 **Chat → Open Copied Teams Link** 打开对应聊天。
 - **无需另装 Chrome 或 Edge**。TwinChat 自带浏览器引擎，多个聊天窗口共用一次登录。
+
 ## 窗口动画和 Mac 桌面功能
 
 - **切换弹窗动画**。在 **Chat → Window Animation** 选择 **Off**（立即显示）、**Subtle**（默认，轻微淡入，最长 80 毫秒）或 **Smooth**（更柔和的淡入，最长 130 毫秒）。选择会自动保存。
@@ -26,18 +30,18 @@ TwinChat 最初是为了解决 **macOS 13 Ventura 上无法安装新版 Microsof
 
 ## 下载与校验
 
-请在本次发布的 Assets 中下载 **TwinChat-Alpha-1.33-x64.zip**。安装包适用于运行 macOS 13.0 及以上系统的 Intel Mac。Ventura 和 Sonoma 已实测基本功能。更高版本的 macOS 以及 Apple 芯片 Mac 上的 Rosetta 运行效果仍待验证。
+请在本次发布的 Assets 中下载 **TwinChat-Alpha-1.35-x64.zip**。安装包适用于运行 macOS 13.0 及以上系统的 Intel Mac。Ventura 和 Sonoma 已实测基本功能。更高版本的 macOS 以及 Apple 芯片 Mac 上的 Rosetta 运行效果仍待验证。
 
 在终端运行以下命令。
 
 ```sh
-shasum -a 256 ~/Downloads/TwinChat-Alpha-1.33-x64.zip
+shasum -a 256 ~/Downloads/TwinChat-Alpha-1.35-x64.zip
 ```
 
 请核对 SHA-256 校验值。
 
 ```text
-529d6dfd7894bca9edb59876e417bd128c88932fa89f60abbc89944c26454d86
+b58180b84474407d70593f6b6f23f93fd337eb3b18a5219b06710769680efa87
 ```
 
 按 **⌘Q** 退出旧版，解压后将 **TwinChat.app** 拖入「应用程序」。本测试版使用本地临时签名，未经 Apple 公证，macOS 可能拦截首次启动。
@@ -48,7 +52,7 @@ shasum -a 256 ~/Downloads/TwinChat-Alpha-1.33-x64.zip
 - 选择 **Bubbles**，按 **⌘Q** 完全退出，重新打开后检查 Dock 和顶部菜单栏图标。
 - 对方共享屏幕时，点击 **Pop out** 将共享画面单独弹出。关闭弹窗后，画面应回到原会议窗口，会议继续进行。
 
-本地签名及 ZIP 校验通过。单元测试 2,253 项通过，3 项跳过。本版已模拟测试离会窗口关闭。实际音视频通话、会议和屏幕共享仍需实测。
+本地签名及 ZIP 校验通过。单元测试 2,254 项通过，3 项跳过。本地使用模拟摄像头测试时，预览面板显示了 37 张背景图片，点击 Cancel 后窗口在 119 毫秒内关闭。实际音视频通话、会议和屏幕共享仍需实测。
 
 ## 项目来源与许可证
 

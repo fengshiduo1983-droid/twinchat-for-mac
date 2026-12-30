@@ -6,23 +6,13 @@ module.exports = function meetingPage(name) {
   const root = doc.documentElement;
   const css = doc.createElement("style");
   css.textContent = `
-    [data-tid="experience-layout"] > :has([data-tid="app-layout-area--unified-areas"]) {
-      display:block!important; padding:0!important; overflow:hidden!important;
+    html.meetingVisible [data-tid="app-layout-area--nav"],
+    html.meetingVisible [data-tid="app-layout-area--title-bar"] {display:none!important}
+    html.meetingVisible [data-tid="app-layout-area--unified-areas"] {
+      margin:0!important;border-radius:0!important;border:none!important;
     }
-    [data-tid="app-layout-area--unified-areas"] {
-      display:flex!important;flex-direction:column!important; position:absolute!important;inset:0!important;
-      width:100%!important;height:100%!important;margin:0!important;border-radius:0!important;border:none!important;
-    }
-    [data-tid="app-layout-area--header"] {flex:0 0 auto!important}
-    [data-tid="app-layout-area--main"] {flex:1 1 auto!important;min-height:0!important}
     html:not(.meetingVisible) body { opacity:0!important; pointer-events:none!important }
     html:not(.meetingVisible) { background:#ededed!important }
-    [data-tid="experience-layout"] > :has([data-tid="app-layout-area--unified-areas"]) {
-      position:fixed!important; inset:0!important; width:100vw!important;height:100vh!important;
-      max-width:none!important; margin:0!important; border:0!important; border-radius:0!important;
-      z-index:5!important;visibility:visible!important;background:var(--colorNeutralBackground1,#fff);
-    }
-    [data-tid="app-bar"],[data-tid="experience-layout"] > :not(:has([data-tid="app-layout-area--unified-areas"])):not([data-tid="app-layout-area--unified-areas"]) {visibility:hidden!important}
     html.meetingVisible:has([data-tid="calendar_header_open_meet_now_flyout_button"]):not(:has(#hangup-button)) body {opacity:0!important}
   `;
   css.textContent += `
@@ -48,9 +38,13 @@ module.exports = function meetingPage(name) {
   // Join followed by Leave between two main-process status checks.
   let hangup;
   let leaving = false;
+  let cancelling = false;
   let resolveExit;
   const exited = new Promise(resolve => { resolveExit = resolve; });
   function onLeave(event) {
+    if (preview && !joined && event.target.closest?.('[data-tid="prejoin-cancel-button"]')) {
+      cancelling = true;
+    }
     if (event.target.closest?.("#hangup-button")) leaving = true;
   }
   function checkExit() {
@@ -61,7 +55,11 @@ module.exports = function meetingPage(name) {
       missing = 0;
       return;
     }
-    if (!joined || (!leaving && !doc.querySelector("[data-tid=calendar_header_open_meet_now_flyout_button]"))) return;
+    if (joined) {
+      if (!leaving && !doc.querySelector("[data-tid=calendar_header_open_meet_now_flyout_button]")) return;
+    } else if (!cancelling || doc.querySelector('[data-tid="calling-prejoin-screen"]')) {
+      return;
+    }
     exitObserver.disconnect();
     doc.removeEventListener("click", onLeave, true);
     root.classList.remove("meetingVisible");

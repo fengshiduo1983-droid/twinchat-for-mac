@@ -27,87 +27,48 @@ function onCalendar(doc) {
 function init(config, ipc) {
   if (process.platform !== "darwin" || !config.media?.meetingPopout?.auto ||
       location.protocol !== "https:" || !isTeamsHost(location.hostname)) return;
-  let modal;
+  let flyout;
   let pending;
   function watchFlyout() {
     pending?.disconnect();
-    const observer = new MutationObserver(() => {
+    const inspect = () => {
+      if (flyout) {
+        if (!flyout.box.isConnected || !flyout.start.isConnected ||
+            flyout.box.closest('[hidden], [aria-hidden="true"]')) clear();
+        return;
+      }
       const start = document.querySelector("[data-tid=meet_now_calendar_flyout_start_meeting_button]") ||
         findButton(document.querySelector('[role=dialog]') || empty, START);
-      if (start && !modal) center(start);
-      if (modal && (!modal.box.isConnected || !modal.start.isConnected)) clear();
+      if (start?.checkVisibility()) prepare(start);
+    };
+    const observer = new MutationObserver(inspect);
+    observer.observe(document.body, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "aria-hidden"],
     });
-    observer.observe(document.body, {childList: true, subtree: true});
     const timeout = setTimeout(() => {
-      if (!modal) observer.disconnect();
+      if (!flyout) observer.disconnect();
     }, 5000);
     pending = { disconnect() {
       clearTimeout(timeout);
       observer.disconnect();
     }};
+    inspect();
   }
   function clear(starting = false) {
     pending?.disconnect();
     pending = null;
-    if (!modal) return;
+    if (!flyout) return;
     if (starting !== true) ipc.send("mac-calendar-meeting", "cancel");
-    modal.box.querySelector("[data-twin-actions]")?.removeAttribute("data-twin-actions");
-    modal.box.removeAttribute("data-twin-create");
-    modal.style.remove();
-    modal = null;
+    flyout = null;
   }
-  function center(start) {
+  function prepare(start) {
     let box = start.closest("[role=dialog]") || start.parentElement;
     while (box && !box.querySelector("input")) box = box.parentElement;
-    if (!box || box === document.body || box.querySelector('[data-tid="app-bar"]')) return;
-    const style = document.createElement("style");
-    style.textContent = `
-      [data-twin-create] {
-        position:fixed!important; inset:0!important; margin:auto!important; transform:none!important;
-        width:min(600px,94vw)!important; max-width:94vw!important; height:fit-content!important;
-        padding:24px!important; border-radius:8px!important; box-sizing:border-box!important;
-        background:var(--colorNeutralBackground1,#fff)!important;
-        box-shadow:0 12px 42px #0004,0 0 0 200vmax #0005!important;
-        z-index:2147483646!important;
-      }
-      [data-twin-create] > div {width:100%!important;max-width:none!important} [data-twin-create] input {width:100%!important}
-    `;
-    const actions = start.parentElement;
-    if (actions.querySelectorAll("button").length === 2) {
-      actions.setAttribute("data-twin-actions", "");
-      style.textContent += `
-        [data-twin-create] [data-twin-actions] {
-          display:flex!important;flex-direction:row!important;gap:8px!important;
-          justify-content:flex-end!important; margin-top:18px!important;
-        }
-        [data-twin-create] [data-twin-actions] button {
-          width:auto!important;flex:0 0 auto!important;margin:0!important;min-height:32px!important;
-        }
-        [data-twin-create] [data-tid=meet_now_calendar_flyout_start_meeting_button] {order:-1!important}
-        [data-twin-create] [data-twin-actions] button:before {
-          content:"";width:16px;height:16px;margin-right:6px;background:currentColor;
-          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='black' stroke-width='1.5' d='M8 6H6a4 4 0 0 0 0 8h2M12 6h2a4 4 0 0 0 0-8h-2M6 10h8'/%3E%3C/svg%3E") center/contain no-repeat;
-        }
-        [data-twin-create] [data-twin-actions] button[data-tid=meet_now_calendar_flyout_start_meeting_button]:before {
-          mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='black' stroke-width='1.5' d='M2 5H13V15H2ZM13 8L18 5V15L13 12'/%3E%3C/svg%3E");
-        }
-      `;
-    }
-    document.head.append(style);
-    box.setAttribute("data-twin-create", "");
-    modal = { box, start, style };
+    if (!box || box === document.body || box === document.documentElement || box.querySelector('[data-tid="app-bar"]')) return;
+    flyout = { box, start };
     ipc.send("mac-calendar-meeting", "prepare");
   }
   const empty = document.createDocumentFragment();
-  function restrict(event) {
-    if (!modal?.box.isConnected || modal.box.contains(event.target)) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    modal.box.querySelector("input")?.focus();
-  }
-  for (const type of ["pointerdown", "mousedown", "click", "focusin"]) {
-    addNativeListener(window, type, restrict, true);
-  }
   addNativeListener(window, "click", event => {
     if (!event.isTrusted) return;
     const button = event.target.closest?.(BUTTON);
@@ -116,12 +77,12 @@ function init(config, ipc) {
       watchFlyout();
     }
     if (!matches(button, START) || !onCalendar(document)) return;
-    if (!modal) center(button);
-    if (modal?.start !== button) return;
+    if (!flyout) prepare(button);
+    if (flyout?.start !== button) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    const name = modal.box.querySelector("input")?.value;
-    const close = findButton(modal.box, /^(close|关闭|關閉|dismiss)$/i);
+    const name = flyout.box.querySelector("input")?.value;
+    const close = findButton(flyout.box, /^(close|关闭|關閉|dismiss)$/i);
     clear(true);
     if (close) close.click();
     else button.dispatchEvent(new KeyboardEvent("keydown", {key:"Escape",code:"Escape",bubbles:true}));
