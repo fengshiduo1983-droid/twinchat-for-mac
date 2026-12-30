@@ -401,3 +401,76 @@ Closing during loading cancels the request without opening a fallback.
 The window shows immediately after native positioning, using the same
 light gray as the loading cover. The chat list uses Teams' selection
 feedback. The cover stays until the conversation passes its layout checks.
+
+### TwinChat Alpha 1.21
+
+Adapted from [Teams for Linux #3420](https://github.com/IsmaelMartinez/teams-for-linux/pull/3420)
+by schummar (8c0cb352). TwinChat enables both pop-out controls by default.
+Click Meeting during a call to move the meeting view into its own window and
+use the main window for chats. Closing the window requests a return to the
+meeting. Use Leave to disconnect. To disable only the meeting button, pass
+`--media.meetingPopout.meeting=false`.
+
+### TwinChat Alpha 1.22
+
+TwinChat automatically opens the meeting window when Teams exposes the active
+call, its toolbar and a previous view. Closing it restores the meeting to the
+main window. Use Meeting to reopen it manually. Leaving and joining again
+rearms automatic opening. Shared content retains its separate Pop out control.
+
+### TwinChat Alpha 1.23
+
+The automatic opening flag travels inside media.meetingPopout through
+toRendererConfig. The trigger requires the in-call toolbar and active call,
+so the pre-join device setup stays in the main window.
+
+### TwinChat Alpha 1.24
+
+Calendar > Meet now opens a dedicated secondary Teams page on the same session.
+Only the calendar action is replayed. The user chooses devices and presses
+Join now. The dedicated page keeps the meeting and invitation dialog together,
+disables the whole-call pop-out there and retains shared-content pop-out.
+Cancel or Leave closes that page after its call controls disappear. Other
+meeting entry points retain the Alpha 1.23 flow.
+
+### TwinChat Alpha 1.25 (experimental)
+
+Calendar Meet now opens a same-origin blank window using the meeting frame
+prefix. macMeetNow reads the current React runtime, mounts a device panel
+with its provider values, then releases the root before Teams takes the
+same window for the call. The original page handles the calendar action.
+If the panel cannot mount, continue in the original Teams page. Verify
+device selection, cancellation, invitation cleanup and Leave in a live call.
+
+### TwinChat Alpha 1.26
+
+On personal Teams, Calendar > Meet now presents a choice before the device
+panel. Follow the newly displayed Start meeting action once. Join now remains
+a user action. The main page can show an invitation in a plain container;
+identify it by its new heading and Copy meeting link control before closing it.
+
+### TwinChat Alpha 1.27
+
+Calendar > Meet now keeps the native meeting name and link choices. Start
+meeting opens a shared-runtime prejoin window. The main view returns to
+Calendar and can change before Join now. At join, reacquire the current
+Meet now command, check the name and media controls, then reuse the same
+window for Teams' meeting popout. The main view may pause during handoff.
+Verify the invitation appears only in the popup and that Chat and Calendar
+remain accessible. Closing an active Meet now window asks for confirmation.
+Test both Stay and Leave, direct hangup, and cancellation before joining.
+
+### TwinChat Alpha 1.29
+
+macCalendarMeeting owns a sandboxed BrowserWindow with the root Teams session
+and a separate renderer. macMeetingPage runs in an isolated world inside
+that window. It keeps the meeting toolbar and stage together, with the
+original Teams invitation dialog and contact list untouched in that window. The macOS close guard confirms
+leaving a live call. Direct Leave and preview cancellation dispose of the
+window. Alpha 1.33 watches for removal of the hangup control after Leave and closes immediately.
+It loads a hidden renderer only while the name dialog is open.
+Start meeting reveals it immediately and authorizes device preview. An AppKit
+cover shows NSProgressIndicator after 300 ms if still waiting. Dismissing
+the name dialog discards pending work. The Intel Mac build uses clang before signing. A temporary observer
+advances setup as controls mount and disconnects at preview.
+No chat window or scheduled-meeting routing is involved in this flow.

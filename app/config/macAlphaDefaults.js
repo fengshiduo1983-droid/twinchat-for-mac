@@ -16,6 +16,9 @@ module.exports = function macAlphaDefaults(config, sources, platform, product) {
   config.secondaryWindow.enabled = enabled("secondaryWindow.enabled");
   config.media.meetingPopout = {
     ...config.media.meetingPopout,
+    // Keep this runtime flag under media so it survives toRendererConfig.
+    auto: product === "TwinChat",
+    meeting: enabled("media.meetingPopout.meeting"),
     sharedContent: enabled("media.meetingPopout.sharedContent"),
   };
 };

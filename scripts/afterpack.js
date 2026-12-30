@@ -32,6 +32,14 @@ exports.default = async function afterPack(context) {
     }
 
     const appPath = `${context.appOutDir}/${getAppFileName(context)}`;
+    if (context.electronPlatformName === "darwin" && getAppFileName(context) === "TwinChat.app") {
+      require("node:child_process").execFileSync("clang", [
+        "-arch", "x86_64", "-mmacosx-version-min=13.0", "-fobjc-arc", "-bundle",
+        "-undefined", "dynamic_lookup", "-framework", "AppKit",
+        path.join(__dirname, "macMeetingSpinner.m"), "-o",
+        path.join(appPath, "Contents", "Resources", "macMeetingSpinner.node"),
+      ]);
+    }
     await chmod(appPath, 0o755);
     await flipFuses(appPath, {
       version: FuseVersion.V1,

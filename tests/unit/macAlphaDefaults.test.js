@@ -48,3 +48,14 @@ test("TwinChat retains the Mac defaults and respects a custom title", () => {
   apply(config, [{ app: { title: "Work" } }], "darwin", "TwinChat");
   assert.equal(config.app.title, "Work");
 });
+
+test("TwinChat enables the full meeting window independently of shared content", () => {
+  const config = defaults();
+  apply(config, [], "darwin", "TwinChat");
+  assert.equal(config.media.meetingPopout.auto, true);
+  assert.equal(config.media.meetingPopout.meeting, true);
+  const { cli } = inspectInputs({}, ["--media.meetingPopout.meeting=false"]);
+  apply(config, [cli], "darwin", "TwinChat");
+  assert.equal(config.media.meetingPopout.meeting, false);
+  assert.equal(config.media.meetingPopout.sharedContent, true);
+});

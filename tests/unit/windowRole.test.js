@@ -21,7 +21,7 @@ describe('preload.js window role', () => {
 	it('leaves exactly the once-per-app tools to the main window', () => {
 		const mainOnly = [...source.matchAll(/name: "(\w+)", path: "[^"]+", mainOnly: true/g)].map((m) => m[1]);
 		assert.deepStrictEqual(mainOnly.sort(), [
-			'dockIconRenderer', 'integratedTitleBar', 'meetingStartDetector', 'mqttStatusMonitor', 'trayIconRenderer',
+			'dockIconRenderer', 'integratedTitleBar', 'macMeetNow', 'meetingStartDetector', 'mqttStatusMonitor', 'trayIconRenderer',
 		]);
 		assert.match(source, /if \(IS_SECONDARY_WINDOW && module\.mainOnly === true\) \{\s*skippedCount\+\+;\s*continue;/);
 		assert.match(source, /if \(config\.tray\.useMutationTitleLogic && !IS_SECONDARY_WINDOW\)/);

@@ -10,8 +10,8 @@
 const nativeAddEventListener = EventTarget.prototype.addEventListener;
 const reflectApply = Reflect.apply;
 
-function addNativeListener(target, type, handler) {
-  reflectApply(nativeAddEventListener, target, [type, handler]);
+function addNativeListener(target, type, handler, capture = false) {
+  reflectApply(nativeAddEventListener, target, [type, handler, capture]);
 }
 
 module.exports = { addNativeListener };
