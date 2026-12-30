@@ -474,3 +474,21 @@ cover shows NSProgressIndicator after 300 ms if still waiting. Dismissing
 the name dialog discards pending work. The Intel Mac build uses clang before signing. A temporary observer
 advances setup as controls mount and disconnects at preview.
 No chat window or scheduled-meeting routing is involved in this flow.
+
+### TwinChat link test build
+
+The link test build keeps the main window on its current Teams page. When the
+user clicks **Start meeting**, `macMeetNow` clicks Teams' own **Get a link to
+share** action in the same dialog, waits for the meeting link input (about
+600 ms on personal Teams), closes the dialog, and sends the link to
+`macCalendarMeeting`. The independent meeting window loads that link directly
+with the default Teams page; no navigation to Calendar and no automatic Meet
+now / Start meeting clicks happen in a second renderer. A user-clicked
+**Get a link** keeps Teams' default dialog behavior and does not open the
+meeting window. If the user has already generated the link manually, clicking
+**Start meeting** in the link dialog reuses that existing link without clicking
+Get a link again. If the link cannot be obtained, the dialog remains open so
+the user can use Get a link as the fallback. `macMeetingLinkPage` hides only the Teams outer navigation, title bar and
+outer frame with CSS (keeping the app bar and meeting panels such as the
+invite dialog), and only observes Leave and prejoin Cancel so the window closes
+after exiting; meeting content keeps Teams' default behavior.

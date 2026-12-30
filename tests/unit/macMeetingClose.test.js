@@ -36,3 +36,26 @@ for (const [label, active, response, expected] of [
     assert.deepEqual(counts, expected);
   });
 }
+
+test("Mac meeting close: WebContentsView target is checked instead of the host window", async () => {
+  const calls = [];
+  const host = Object.assign(new EventEmitter(), {
+    isDestroyed: () => false,
+    close: () => calls.push("close"),
+    webContents: {
+      isDestroyed: () => false,
+      executeJavaScript: async () => { throw new Error("host page must not be queried"); },
+    },
+  });
+  const view = {
+    isDestroyed: () => false,
+    executeJavaScript: async code => {
+      calls.push(code.includes("click()") ? "hangup" : "check");
+      return code.includes("!!") ? false : undefined;
+    },
+  };
+  guard(host, { showMessageBox: async () => ({ response: 0 }) }, () => false, view);
+  const close = host.listeners("close")[0];
+  await close({ preventDefault() {} });
+  assert.deepEqual(calls, ["check", "close"]);
+});

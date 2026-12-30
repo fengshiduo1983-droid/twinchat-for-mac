@@ -23,7 +23,9 @@ module.exports = function meetingPage(name) {
     @keyframes twinReady { to {opacity:1} }
   `;
   doc.head.append(css);
+  const JOIN = /^(join now|立即加入|现在加入|現在加入)$/i;
   let started = false, preview = false, joined = false, missing = 0;
+  let joinRequested = false;
   let lastTarget, lastClick = 0;
   function button(pattern) {
     return [...doc.querySelectorAll('button,[role=button],[role=tab],[role=menuitem]')].find(el =>
@@ -42,6 +44,10 @@ module.exports = function meetingPage(name) {
   let resolveExit;
   const exited = new Promise(resolve => { resolveExit = resolve; });
   function onLeave(event) {
+    const control = event.target.closest?.("button,[role=button],[role=tab],[role=menuitem]");
+    if (preview && !joined && control &&
+        [control.innerText, control.textContent, control.ariaLabel, control.title]
+          .some(value => value && JOIN.test(value.trim()))) joinRequested = true;
     if (preview && !joined && event.target.closest?.('[data-tid="prejoin-cancel-button"]')) {
       cancelling = true;
     }
@@ -79,7 +85,7 @@ module.exports = function meetingPage(name) {
       return ++missing >= 7 ? "done" : "ending";
     }
     if (started) {
-      const join = button(/^(join now|立即加入|现在加入|現在加入)$/i);
+      const join = button(JOIN);
       if (join && !preview) {
         observer.disconnect();
         const input = doc.querySelector('[data-tid="calling-prejoin-screen"] input[type=text], [data-tid="calling-prejoin-screen"] input:not([type])');
@@ -91,6 +97,7 @@ module.exports = function meetingPage(name) {
         watchExit();
         reveal();
       }
+      if (preview && joinRequested) return "joining";
       if (preview && !join && (doc.querySelector("[data-tid=calendar_header_open_meet_now_flyout_button]") || button(/^(join with an id|使用 ID 加入|new meeting|新建会议)$/i))) {
         root.classList.remove("meetingVisible");
         if (++missing >= 6) return "done";

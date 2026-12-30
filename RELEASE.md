@@ -1,17 +1,18 @@
-# TwinChat Alpha 1.35 for Intel Mac
+# TwinChat Alpha 1.43 for Intel Mac
 
 [简体中文](RELEASE.zh-CN.md) · [Installation guide](README.md)
 
 TwinChat was built for Intel Mac users who can no longer install the current Microsoft Teams desktop app on **macOS 13 Ventura**. It runs Teams on the web and lets you keep several conversations open side by side.
 
-## Independent meetings in Alpha 1.35
+## Independent meetings in Alpha 1.43
 
-- **Cancel closes the preview faster.** Click **Cancel** and the meeting window closes as soon as Teams exits the preview.
-- **Background filters are visible again.** Turn on the camera and choose **Background filters** to browse thumbnails in the Teams side panel.
-- **Meet now uses the Teams dialog.** Teams controls its position and behavior, which may vary between personal and work accounts.
-- Choose **Meet now** in Calendar. TwinChat loads the meeting in the background while you enter its name. **Start meeting** opens a separate window with a macOS spinner if setup takes longer than 300 ms.
-- Check your devices, choose **Join now** and invite people using the Teams contact list in that window. You can keep using Chat and Calendar in the main window.
-- After **Leave**, TwinChat closes the window when Teams removes the hangup button. The red window button asks for confirmation during a call.
+- **Meetings open directly from the Teams meeting link.** Choose **Meet now** in Calendar, enter a name and click **Start meeting**. TwinChat gets the meeting link in the background using Teams' own Get a link action and opens it in a separate window, skipping a second Teams calendar load.
+- **The main window stays on the current page.** Chat and Calendar remain unchanged while the meeting opens and runs in its own window.
+- **Default Teams meeting page.** The meeting window loads the meeting link with the default Teams page and hides only the outer Teams navigation, title/search bar and frame; meeting controls and panels keep their default behavior.
+- **No loading flash.** The meeting window appears only after the Teams prejoin page is ready.
+- **Manual Get a link works as usual.** Clicking **Get a link** keeps Teams' default dialog behavior. If a link was already generated, **Start meeting** reuses it without clicking Get a link again.
+- **Leaving closes the window.** Choose **Leave** or **Cancel** and the meeting window closes. The red window button asks for confirmation during a call.
+- In the link flow Teams does not automatically open the **Invite people to join you** dialog; use the People / invite entry inside the meeting when you need it.
 
 ## What does TwinChat add to the Teams PWA?
 
@@ -30,30 +31,31 @@ TwinChat was built for Intel Mac users who can no longer install the current Mic
 
 ## Download and verify
 
-Choose **TwinChat-Alpha-1.35-x64.zip** under Assets for an Intel Mac with macOS 13.0 or later. Basic use has been confirmed on Ventura and Sonoma. Later Intel-compatible releases and Apple silicon with Rosetta await testing.
+Choose **TwinChat-Alpha-1.43-x64.zip** under Assets for an Intel Mac with macOS 13.0 or later. Basic use has been confirmed on Ventura and Sonoma. Later Intel-compatible releases and Apple silicon with Rosetta await testing.
 
 ```sh
-shasum -a 256 ~/Downloads/TwinChat-Alpha-1.35-x64.zip
+shasum -a 256 ~/Downloads/TwinChat-Alpha-1.43-x64.zip
 ```
 
 Expected SHA-256
 
 ```text
-b58180b84474407d70593f6b6f23f93fd337eb3b18a5219b06710769680efa87
+ea033d5268904aac2521ad1f147f782db139775a2ba48f059aaf245463c4b693
 ```
 
 Quit the old app with **⌘Q**, extract the ZIP, and move **TwinChat.app** to Applications. This ad-hoc signed preview has no Apple notarization. macOS may block launch.
 
 ## What to test
 
-- Open two different chats and switch conversations in the main window. Check that each chat keeps its own conversation and draft.
-- Choose **Bubbles**, quit with **⌘Q**, then reopen TwinChat. Check the Dock and menu bar icons.
-- When someone shares a screen, choose **Pop out** to move the shared view into its own window. Close it to return the view to the meeting. The meeting stays in its original window.
+- Choose **Meet now**, type a meeting name and click **Start meeting**. The separate meeting window should appear directly at the Teams prejoin page, without loading Calendar twice or flashing another page.
+- Click **Get a link** manually and check that the Teams dialog stays open with the link. Clicking **Start meeting** from that link dialog should reuse the existing link.
+- Check devices and background filters, click **Join now**, then choose **Leave**; the meeting window should close and the main window should keep its page. Cancel from prejoin should also close the window.
+- The link flow does not auto-open the **Invite people to join you** dialog; open People / invite inside the meeting when needed.
 
-Local signature and ZIP checks passed. Unit tests passed in 2,254 cases with 3 skipped. With a simulated camera, the preview showed 37 background images and closed 119 ms after Cancel in one local test. Live calling, meetings and screen sharing still need testing.
+Meeting-related unit tests and ESLint passed. Local integration probes verified the background Get a link flow, direct link loading, Join/Leave cleanup and main-window preservation. Live audio/video calls, meetings and screen sharing still need testing.
 
 ## Source and license
 
-TwinChat is an independent modification of [Teams for Linux 2.37.0](https://github.com/IsmaelMartinez/teams-for-linux/tree/8e0f331f4037175e1bc2ec99ac21fb97e8671748) by Ismael Martinez and contributors. This fork adds independent macOS chats and meetings, enables the upstream shared-content pop-out by default and changes the app identity and icons. Modified on 2026-12-29.
+TwinChat is an independent modification of [Teams for Linux 2.37.0](https://github.com/IsmaelMartinez/teams-for-linux/tree/8e0f331f4037175e1bc2ec99ac21fb97e8671748) by Ismael Martinez and contributors. This fork adds independent macOS chats and meetings, enables the upstream shared-content pop-out by default and changes the app identity and icons. Modified on 2026-12-30.
 
 Distributed under [GPL-3.0-or-later](LICENSE.md) without warranty, retaining upstream copyright and license notices. The matching source and build scripts are in **Source code (zip)** and **Source code (tar.gz)** under Assets. Microsoft Teams is a Microsoft trademark. This preview is maintained independently of Microsoft and the upstream project.

@@ -135,3 +135,26 @@ test("Cancel waits for prejoin removal without waiting for a calendar poll", asy
   assert.equal(hidden, true);
   assert.equal(await step.exited, "done");
 });
+
+test("clicking Join now requests a handoff before the hangup control mounts", () => {
+  let click;
+  let hangup = false;
+  const buttons = ["Start meeting", "Join now"].map(textContent => ({
+    textContent, innerText: textContent, getClientRects: () => [1], click() {},
+  }));
+  const document = {
+    head: {append() {}}, createElement: () => ({}),
+    documentElement: {classList: {add() {}, remove() {}}},
+    querySelector: selector => selector === "#hangup-button" && hangup ? {} : null,
+    querySelectorAll: () => buttons,
+    addEventListener(type, listener) { click = listener; },
+    removeEventListener() { click = null; },
+  };
+  const MutationObserver = class { observe() {} disconnect() {} };
+  const step = vm.runInNewContext(`(${page.toString()})("")`, {document, MutationObserver});
+  assert.equal(step(), "preview");
+  click({target: {closest: selector => selector.startsWith("button,") ? buttons[1] : null}});
+  assert.equal(step(), "joining");
+  hangup = true;
+  assert.equal(step(), "call");
+});

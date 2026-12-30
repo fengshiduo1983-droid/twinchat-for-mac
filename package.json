@@ -47,7 +47,7 @@
     "dist:linux:appimage": "electron-builder --x64 --arm64 -l AppImage",
     "dist:linux:snap": "electron-builder -l snap",
     "dist:linux:snap:arm64": "electron-builder --arm64 -l snap",
-    "pack:twinchat": "electron-builder --mac dir --x64 -c.directories.output=dist/Alpha-1.35 -c.productName=TwinChat -c.extraMetadata.productName=TwinChat -c.appId=local.sfeng.twinchat -c.buildVersion=2.37.0.35 -c.npmRebuild=false -c.mac.identity=- -c.mac.hardenedRuntime=true -c.mac.notarize=false",
+    "pack:twinchat": "electron-builder --mac dir --x64 -c.directories.output=dist/Alpha-1.43 -c.productName=TwinChat -c.extraMetadata.productName=TwinChat -c.appId=local.sfeng.twinchat -c.buildVersion=2.37.0.43 -c.npmRebuild=false -c.mac.identity=- -c.mac.hardenedRuntime=true -c.mac.notarize=false",
     "dist:mac": "electron-builder --mac --x64 --arm64 -c.mac.identity=-",
     "dist:mac:x64": "electron-builder --mac --x64",
     "dist:mac:arm64": "electron-builder --mac --arm64",

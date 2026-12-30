@@ -1,17 +1,18 @@
-# TwinChat Alpha 1.35 · Intel Mac 测试版
+# TwinChat Alpha 1.43 · Intel Mac 测试版
 
 [English](RELEASE.md) · [安装指南](README.zh-CN.md)
 
 TwinChat 最初是为了解决 **macOS 13 Ventura 上无法安装新版 Microsoft Teams 官方桌面客户端**的问题。它把 Teams 网页版带到 Intel Mac 上，让你可以把几个聊天窗口并排放在桌面上。
 
-## Alpha 1.35 独立会议窗口
+## Alpha 1.43 独立会议窗口
 
-- **取消入会更快**。在入会预览中点击 **Cancel**，Teams 退出预览后，独立窗口随即关闭。
-- **恢复背景选项**。打开摄像头，点击 **Background filters**，即可在 Teams 原生侧栏浏览背景缩略图。
-- **Meet now 使用 Teams 自带的弹窗**。弹窗的位置和操作方式由 Teams 决定，个人账号和公司账号的界面可能不同。
-- 在日历中点击 **Meet now**，输入会议名称时 TwinChat 会在后台加载会议。点击 **Start meeting** 后立即显示独立窗口，等待超过 300 毫秒时显示 macOS 加载动画。
-- 在同一窗口检查设备、点击 **Join now** 并使用 Teams 自带的邀请框。开会时仍可在主窗口切换聊天和日历。
-- 点击 **Leave** 后，TwinChat 检测到挂断按钮消失就关闭会议窗口。通话中点击窗口左上角的关闭按钮会弹出离会确认框。
+- **直接通过会议链接打开独立窗口。** 在日历中点击 **Meet now**，输入会议名称后点击 **Start meeting**。TwinChat 会在后台通过 Teams 自带的 Get a link 获取会议链接并在独立窗口直接加载，不再重复加载一次 Teams 日历。
+- **主窗口保持当前页面。** 会议打开和进行期间，主窗口的聊天和日历页面保持不变。
+- **使用 Teams 默认会议页面。** 会议窗口按默认 Teams 页面加载会议链接，只隐藏外围左侧导航、标题/搜索栏和边框，会议控件与面板保持默认行为。
+- **不再闪过无关页面。** 窗口等到 Teams 预入会页面就绪后才显示。
+- **手动 Get a link 保持默认行为。** 手动点击 **Get a link** 时仍使用 Teams 默认弹窗；如果链接已经生成，再点击 **Start meeting** 会直接复用已有链接，不再重复点击 Get a link。
+- **退出即关闭窗口。** 点击 **Leave** 或 **Cancel** 后会议窗口关闭；通话中点击窗口左上角关闭按钮会弹出离会确认。
+- 链接流程下 Teams 不会自动弹出 **Invite people to join you** 对话框；需要邀请时从会议内的 People / 邀请入口操作。
 
 ## 相比 Teams PWA，TwinChat 多了什么？
 
@@ -30,32 +31,33 @@ TwinChat 最初是为了解决 **macOS 13 Ventura 上无法安装新版 Microsof
 
 ## 下载与校验
 
-请在本次发布的 Assets 中下载 **TwinChat-Alpha-1.35-x64.zip**。安装包适用于运行 macOS 13.0 及以上系统的 Intel Mac。Ventura 和 Sonoma 已实测基本功能。更高版本的 macOS 以及 Apple 芯片 Mac 上的 Rosetta 运行效果仍待验证。
+请在本次发布的 Assets 中下载 **TwinChat-Alpha-1.43-x64.zip**。安装包适用于运行 macOS 13.0 及以上系统的 Intel Mac。Ventura 和 Sonoma 已实测基本功能。更高版本的 macOS 以及 Apple 芯片 Mac 上的 Rosetta 运行效果仍待验证。
 
 在终端运行以下命令。
 
 ```sh
-shasum -a 256 ~/Downloads/TwinChat-Alpha-1.35-x64.zip
+shasum -a 256 ~/Downloads/TwinChat-Alpha-1.43-x64.zip
 ```
 
 请核对 SHA-256 校验值。
 
 ```text
-b58180b84474407d70593f6b6f23f93fd337eb3b18a5219b06710769680efa87
+ea033d5268904aac2521ad1f147f782db139775a2ba48f059aaf245463c4b693
 ```
 
 按 **⌘Q** 退出旧版，解压后将 **TwinChat.app** 拖入「应用程序」。本测试版使用本地临时签名，未经 Apple 公证，macOS 可能拦截首次启动。
 
 ## 欢迎重点测试
 
-- 同时打开两个聊天窗口，再切换主窗口的会话。确认每个独立窗口都保留各自的聊天内容和草稿。
-- 选择 **Bubbles**，按 **⌘Q** 完全退出，重新打开后检查 Dock 和顶部菜单栏图标。
-- 对方共享屏幕时，点击 **Pop out** 将共享画面单独弹出。关闭弹窗后，画面应回到原会议窗口，会议继续进行。
+- 点击 **Meet now**，输入会议名称后点击 **Start meeting**。独立会议窗口应直接显示 Teams 预入会页面，不重复加载日历，也不闪过其他页面。
+- 手动点击 **Get a link**，确认 Teams 弹窗保持默认行为并显示链接；随后在链接弹窗中点击 **Start meeting**，应直接复用已有链接。
+- 检查设备和背景选项，点击 **Join now**，然后点击 **Leave**，会议窗口应关闭，主窗口保持原页面；在预入会页面点击 **Cancel** 也应及时关闭窗口。
+- 链接流程不会自动弹出 **Invite people to join you** 对话框；需要邀请时从会议内的 People / 邀请入口打开。
 
-本地签名及 ZIP 校验通过。单元测试 2,254 项通过，3 项跳过。本地使用模拟摄像头测试时，预览面板显示了 37 张背景图片，点击 Cancel 后窗口在 119 毫秒内关闭。实际音视频通话、会议和屏幕共享仍需实测。
+本版会议相关单元测试与 ESLint 通过。本地集成探针验证了后台获取链接、直接加载链接、Join/Leave 清理和主窗口保持。实际音视频通话、会议和屏幕共享仍需实测。
 
 ## 项目来源与许可证
 
-TwinChat 基于 Ismael Martinez 和其他贡献者开发的 [Teams for Linux 2.37.0](https://github.com/IsmaelMartinez/teams-for-linux/tree/8e0f331f4037175e1bc2ec99ac21fb97e8671748) 修改。本项目为 macOS 增加独立聊天和会议窗口，默认启用了上游已有的会议共享内容弹窗，并调整了应用名称和图标。本版修改日期为 2026 年 12 月 29 日。
+TwinChat 基于 Ismael Martinez 和其他贡献者开发的 [Teams for Linux 2.37.0](https://github.com/IsmaelMartinez/teams-for-linux/tree/8e0f331f4037175e1bc2ec99ac21fb97e8671748) 修改。本项目为 macOS 增加独立聊天和会议窗口，默认启用了上游已有的会议共享内容弹窗，并调整了应用名称和图标。本版修改日期为 2026 年 12 月 30 日。
 
 本修改版按 [GPL-3.0-or-later](LICENSE.md) 发布，保留上游版权和许可声明，按许可证条款提供且无担保。可从本次发布的 Assets 下载 **Source code (zip)** 或 **Source code (tar.gz)**，获取对应的源码和构建脚本。Microsoft Teams 是微软的商标。本项目由社区独立维护，与微软及上游维护团队无隶属关系。
